@@ -19,6 +19,11 @@ from moscot.backends.ott._open_system import OpenSystemSolver, _linear_solve, _q
 from moscot.problems.spatiotemporal import OpenSystemConfig, SpatioTemporalProblem
 from moscot.utils.tagged_array import Tag, TaggedArray
 
+try:
+    from jax import enable_x64
+except ImportError:  # Older supported JAX versions.
+    from jax.experimental import enable_x64
+
 
 def solve(q=(0.3, 0.4), b=(0.5, 0.5), cr=None, cs=(0.4, 0.7), **kwargs):
     c = np.array([[0.1, 0.5], [0.3, 0.2]])
@@ -295,7 +300,7 @@ def test_batched_geometry_and_float32():
         "a": np.array([0.2, 0.3, 0.4]),
         "b": np.full(4, 0.25),
     }
-    with jax.experimental.enable_x64(False):
+    with enable_x64(False):
         dense = OpenSystemSolver(epsilon=0.3, threshold=1e-6)(**arguments)
         batched = OpenSystemSolver(epsilon=0.3, threshold=1e-6)(**arguments, batch_size=2)
     assert dense.converged
