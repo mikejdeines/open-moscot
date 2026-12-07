@@ -35,14 +35,11 @@ differentiation and linear memory complexity for OT problems.
 
 Installation
 ------------
-Install **moscot** by running::
 
-    pip install moscot
+In order to install **moscot** with open sources and sinks, run::
 
-In order to install **moscot** from in editable mode, run::
-
-    git clone https://github.com/theislab/moscot
-    cd moscot
+    git clone https://github.com/mikejdeines/open-moscot
+    cd open-moscot
     pip install -e .
 
 For further instructions how to install jax, please refer to https://github.com/google/jax.
